@@ -88,7 +88,12 @@ function sendOnWhatsApp() {
   const text =
     "🎄 Hi" + (friend ? " " + friend : "") + "! " + myName +
     " sent you a Christmas card. Open it here 🎁\n" + buildLink();
-  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+  const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+
+  const win = window.open(url, "_blank");
+  if (!win) {
+    window.location.href = url; // pop-up was blocked, so open in this tab
+  }
 }
 
 async function copyLink() {
