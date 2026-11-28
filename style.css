@@ -202,3 +202,92 @@ button:active { transform: scale(.95); }
 .footer a { color: #ffd54f; text-decoration: none; font-weight: bold; }
 
 .scene { padding-bottom: 70px; }
+/* ---------- Card decorations ---------- */
+.card { position: relative; }
+
+/* String lights */
+.lights {
+  position: absolute;
+  top: -12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.lights::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #2e5d34;
+}
+.lights i {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 18px;
+  margin-top: 4px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--c);
+  box-shadow: 0 0 12px var(--c);
+  animation: bulb 1.4s ease-in-out infinite;
+}
+.lights i:nth-child(4n+1) { --c: #ff3b3b; }
+.lights i:nth-child(4n+2) { --c: #ffd54f; animation-delay: .35s; }
+.lights i:nth-child(4n+3) { --c: #3ddc84; animation-delay: .7s; }
+.lights i:nth-child(4n+4) { --c: #4fc3f7; animation-delay: 1.05s; }
+@keyframes bulb {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .3; }
+}
+
+/* Corner and side decorations */
+.deco {
+  position: absolute;
+  font-size: 34px;
+  pointer-events: none;
+}
+.bell-l, .bell-r {
+  top: -20px;
+  transform-origin: top center;
+  animation: ring 2s ease-in-out infinite;
+}
+.bell-l { left: -14px; }
+.bell-r { right: -14px; animation-delay: .5s; }
+@keyframes ring {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+
+.gift-l, .gift-r { bottom: -22px; font-size: 44px; }
+.gift-l { left: -16px; }
+.gift-r { right: -16px; }
+
+.star-l, .star-r {
+  top: 45%;
+  font-size: 24px;
+  animation: starPulse 2s ease-in-out infinite;
+}
+.star-l { left: -16px; }
+.star-r { right: -16px; animation-delay: 1s; }
+@keyframes starPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: .6; }
+}
+
+/* Holly border */
+.holly {
+  margin-top: 22px;
+  font-size: 24px;
+  letter-spacing: 6px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .deco { font-size: 26px; }
+  .gift-l, .gift-r { font-size: 34px; }
+  .lights i { width: 9px; height: 14px; }
+}
