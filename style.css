@@ -185,3 +185,20 @@ button:active { transform: scale(.95); }
 
 /* Stop the footer from covering the card */
 .scene { padding-bottom: 70px; }
+/* ---------- Footer ---------- */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #ffe9b0;
+  background: rgba(0, 0, 0, .55);
+}
+.footer p { margin: 0; }
+.footer a { color: #ffd54f; text-decoration: none; font-weight: bold; }
+
+.scene { padding-bottom: 70px; }
