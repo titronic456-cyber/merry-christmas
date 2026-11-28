@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merry Christmas 🎄</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="snow"></div>
+
+  <!-- Scene 1: the envelope -->
+  <section id="envelopeScene" class="scene">
+    <p class="hint-top" id="hintTop">A little something is waiting for you…</p>
+    <div class="envelope" id="envelope">
+      <div class="letter"></div>
+      <div class="flap"></div>
+      <div class="seal">❤️</div>
+    </div>
+    <p class="hint">Tap the envelope to open 💌</p>
+  </section>
+
+  <!-- Scene 2: the card -->
+  <section id="cardScene" class="scene" hidden>
+    <article class="card">
+      <div class="tree">🎄</div>
+      <h1 id="heading">Merry Christmas</h1>
+
+      <!-- Name box (only for the person making the card) -->
+      <div id="nameStep" class="box">
+        <p>Type your name to personalise your card:</p>
+        <div class="row">
+          <input type="text" id="nameInput" maxlength="25" placeholder="Your name">
+          <button id="showBtn">Show my card</button>
+        </div>
+        <p class="error" id="nameError"></p>
+      </div>
+
+      <!-- The wish and poem -->
+      <div id="message" hidden>
+        <p class="wish" id="wish"></p>
+        <div class="poem" id="poem"></div>
+        <p class="signature">With love, light and every good wish ✨</p>
+      </div>
+
+      <!-- Share box (for the sender) -->
+      <div id="shareBox" class="box" hidden>
+        <p>Spread the joy! Send this card to someone special:</p>
+        <div class="row">
+          <input type="text" id="friendInput" maxlength="25" placeholder="Their name (optional)">
+          <button id="whatsappBtn" class="whatsapp">Send on WhatsApp</button>
+        </div>
+        <button id="copyBtn" class="link-btn">or copy the link</button>
+        <p class="note" id="copyNote"></p>
+      </div>
+
+      <!-- Reply box (for the person who received the card) -->
+      <div id="replyBox" class="box" hidden>
+        <p>Want to make someone smile too?</p>
+        <button id="ownBtn">Create my own card 🎁</button>
+      </div>
+    </article>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
