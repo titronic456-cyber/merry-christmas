@@ -1,248 +1,130 @@
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
+// ---------- The poetic message ----------
+const poemLines = [
+  "Tonight the stars lean close to Earth, and softly sing of hope and worth; the world is wrapped in silver light, and peace comes down this holy night.",
+  "May warmth fill every room you're in, may laughter bloom and joy begin; may those you love be gathered near, and every heart hold only cheer.",
+  "And as the old year folds its wings, and the new one wakes with golden things, may it bring you dreams that rise and stay, and kindness walking all your way.",
+  "Merry Christmas, and a Happy New Year. 🎄"
+];
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Georgia, "Times New Roman", serif;
-  color: #3b1d1d;
-  background: radial-gradient(circle at 50% 0%, #c62828, #7f0f1a 55%, #1b3d2a);
-  overflow-x: hidden;
+const $ = id => document.getElementById(id);
+
+function clean(text) {
+  return (text || "").trim().replace(/\s+/g, " ").slice(0, 25);
 }
 
-/* ---------- Snow ---------- */
-#snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-.flake {
-  position: absolute;
-  top: -30px;
-  color: #fff;
-  opacity: .8;
-  animation: fall linear infinite;
-}
-@keyframes fall {
-  to { transform: translateY(110vh) translateX(40px) rotate(360deg); }
-}
+const params = new URLSearchParams(location.search);
+const from = clean(params.get("from"));
+const to = clean(params.get("to"));
+let myName = "";
 
-.scene {
-  position: relative;
-  z-index: 1;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 24px 80px;
-  text-align: center;
-}
+// ---------- Falling snow ----------
+(function makeSnow() {
+  const snow = $("snow");
+  for (let i = 0; i < 45; i++) {
+    const flake = document.createElement("span");
+    flake.className = "flake";
+    flake.textContent = "❄";
+    flake.style.left = Math.random() * 100 + "vw";
+    flake.style.fontSize = 10 + Math.random() * 18 + "px";
+    flake.style.animationDuration = 6 + Math.random() * 8 + "s";
+    flake.style.animationDelay = -Math.random() * 10 + "s";
+    flake.style.opacity = 0.4 + Math.random() * 0.5;
+    snow.appendChild(flake);
+  }
+})();
 
-/* ---------- Envelope ---------- */
-.hint-top { color: #ffe9b0; font-size: 20px; margin-bottom: 40px; font-style: italic; }
-.hint { color: #fff; opacity: .85; margin-top: 30px; animation: blink 1.6s infinite; }
-@keyframes blink { 50% { opacity: .35; } }
-
-.envelope {
-  position: relative;
-  width: 300px;
-  height: 200px;
-  background: #b71c1c;
-  border-radius: 8px;
-  cursor: pointer;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, .5);
-  animation: bob 2.5s ease-in-out infinite;
-}
-@keyframes bob { 50% { transform: translateY(-10px); } }
-
-.letter {
-  position: absolute;
-  left: 20px; right: 20px; bottom: 10px;
-  height: 160px;
-  background: #fffaf0;
-  border-radius: 6px;
-  transition: transform .8s ease .3s;
-}
-.flap {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 115px;
-  background: #d32f2f;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top;
-  transition: transform .6s ease;
-  z-index: 3;
-}
-.seal {
-  position: absolute;
-  top: 88px; left: 50%;
-  transform: translateX(-50%);
-  font-size: 34px;
-  z-index: 4;
-  transition: opacity .3s;
-}
-.envelope.open { animation: none; }
-.envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
-.envelope.open .seal { opacity: 0; }
-.envelope.open .letter { transform: translateY(-90px); }
-
-/* ---------- Card ---------- */
-.card {
-  position: relative;
-  width: 100%;
-  max-width: 540px;
-  margin-top: 30px;
-  padding: 34px 28px;
-  background: #fffaf0;
-  border: 4px double #d4a62a;
-  border-radius: 18px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
-  animation: cardIn .9s ease;
-}
-@keyframes cardIn {
-  from { opacity: 0; transform: translateY(40px) scale(.9); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+function showPoem() {
+  const box = $("poem");
+  box.innerHTML = "";
+  poemLines.forEach(line => {
+    const p = document.createElement("p");
+    p.textContent = line;
+    box.appendChild(p);
+  });
+  $("message").hidden = false;
 }
 
-.tree { font-size: 60px; animation: sway 3s ease-in-out infinite; }
-@keyframes sway { 50% { transform: rotate(6deg) scale(1.08); } }
-
-h1 {
-  margin: 6px 0 14px;
-  font-family: "Brush Script MT", "Segoe Script", cursive;
-  font-size: 46px;
-  color: #b71c1c;
-  line-height: 1.15;
+// Someone opened a forwarded card
+function showReceiverCard() {
+  $("heading").textContent = "Merry Christmas! 🎄";
+  $("nameStep").hidden = true;
+  $("wish").textContent =
+    from + " wishes " + (to || "you") + " a merry merry Christmas and a happy new year.";
+  showPoem();
+  $("replyBox").hidden = false;
 }
 
-.wish { font-size: 19px; font-weight: bold; color: #1b5e20; margin: 10px 0 18px; }
-.poem p { font-size: 17px; line-height: 1.75; font-style: italic; margin: 0 0 16px; }
-.poem p:last-child { font-weight: bold; color: #b71c1c; font-size: 20px; }
-.signature { margin-top: 20px; color: #8a6d1b; }
-
-/* ---------- Card decorations ---------- */
-.lights {
-  position: absolute;
-  top: -14px;
-  left: 14px;
-  right: 14px;
-  display: flex;
-  justify-content: space-between;
-  pointer-events: none;
-}
-.lights::before {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #2e5d34;
-}
-.lights i {
-  position: relative;
-  display: block;
-  width: 12px;
-  height: 18px;
-  margin-top: 4px;
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: var(--c);
-  box-shadow: 0 0 12px var(--c);
-  animation: bulb 1.4s ease-in-out infinite;
-}
-.lights i:nth-child(4n+1) { --c: #ff3b3b; }
-.lights i:nth-child(4n+2) { --c: #ffd54f; animation-delay: .35s; }
-.lights i:nth-child(4n+3) { --c: #3ddc84; animation-delay: .7s; }
-.lights i:nth-child(4n+4) { --c: #4fc3f7; animation-delay: 1.05s; }
-@keyframes bulb { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
-
-.deco { position: absolute; font-size: 34px; pointer-events: none; z-index: 2; }
-
-.bell-l, .bell-r {
-  top: -22px;
-  transform-origin: top center;
-  animation: ring 2s ease-in-out infinite;
-}
-.bell-l { left: -14px; }
-.bell-r { right: -14px; animation-delay: .5s; }
-@keyframes ring { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
-
-.gift-l, .gift-r { bottom: -24px; font-size: 44px; }
-.gift-l { left: -16px; }
-.gift-r { right: -16px; }
-
-.star-l, .star-r { top: 45%; font-size: 24px; animation: starPulse 2s ease-in-out infinite; }
-.star-l { left: -14px; }
-.star-r { right: -14px; animation-delay: 1s; }
-@keyframes starPulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.4); opacity: .6; }
+// The person making the card typed their name
+function showSenderCard() {
+  const name = clean($("nameInput").value);
+  if (!name) {
+    $("nameError").textContent = "Please type your name first 🎅";
+    return;
+  }
+  myName = name;
+  $("nameError").textContent = "";
+  $("heading").textContent = "Merry Christmas, " + name + "! 🎄";
+  $("nameStep").hidden = true;
+  $("wish").textContent =
+    "Dear " + name + ", may your Christmas be merry and your New Year be happy.";
+  showPoem();
+  $("shareBox").hidden = false;
 }
 
-.holly { margin-top: 22px; font-size: 24px; letter-spacing: 6px; text-align: center; }
-
-/* ---------- Boxes, inputs, buttons ---------- */
-.box { margin-top: 20px; padding: 16px; background: #f6ecd2; border-radius: 12px; }
-.box p { margin: 0 0 12px; }
-.row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-
-input {
-  flex: 1 1 160px;
-  padding: 12px 14px;
-  font-size: 17px;
-  font-family: inherit;
-  border: 2px solid #d4a62a;
-  border-radius: 10px;
-  outline: none;
-  background: #fff;
-}
-input:focus { box-shadow: 0 0 10px rgba(212, 166, 42, .8); }
-
-button {
-  padding: 12px 22px;
-  font-size: 17px;
-  font-weight: bold;
-  font-family: inherit;
-  color: #fff;
-  background: #c62828;
-  border: 0;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: transform .15s;
-}
-button:hover { transform: scale(1.05); }
-button:active { transform: scale(.95); }
-.whatsapp { background: #25d366; color: #063d1a; }
-.link-btn {
-  margin-top: 12px;
-  background: none;
-  color: #1b5e20;
-  text-decoration: underline;
-  font-weight: normal;
-  padding: 4px;
+function buildLink() {
+  const base = location.href.split("?")[0].split("#")[0];
+  const friend = clean($("friendInput").value);
+  let link = base + "?from=" + encodeURIComponent(myName);
+  if (friend) link += "&to=" + encodeURIComponent(friend);
+  return link;
 }
 
-.error { color: #c62828; min-height: 20px; margin: 8px 0 0 !important; }
-.note { font-size: 14px; margin: 8px 0 0 !important; word-break: break-all; }
+function sendOnWhatsApp() {
+  const friend = clean($("friendInput").value);
+  const text =
+    "🎄 Hi" + (friend ? " " + friend : "") + "! " + myName +
+    " sent you a Christmas card. Open it here 🎁\n" + buildLink();
+  const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
 
-/* ---------- Footer ---------- */
-.footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 9999;
-  padding: 10px 16px;
-  text-align: center;
-  font-size: 14px;
-  color: #ffe9b0;
-  background: rgba(0, 0, 0, .55);
+  const win = window.open(url, "_blank");
+  if (!win) {
+    window.location.href = url; // pop-up was blocked, so open in this tab
+  }
 }
-.footer p { margin: 0; }
-.footer a { color: #ffd54f; text-decoration: none; font-weight: bold; }
 
-@media (max-width: 480px) {
-  h1 { font-size: 36px; }
-  .envelope { transform: scale(.9); }
-  .card { padding: 26px 18px; }
-  .deco { font-size: 26px; }
-  .gift-l, .gift-r { font-size: 34px; }
-  .lights i { width: 9px; height: 14px; }
+async function copyLink() {
+  const link = buildLink();
+  try {
+    await navigator.clipboard.writeText(link);
+    $("copyNote").textContent = "Link copied! ✅";
+  } catch (e) {
+    $("copyNote").textContent = link;
+  }
 }
+
+// ---------- Open the envelope ----------
+if (from) {
+  $("hintTop").textContent = from + " has sent you a little something…";
+}
+
+$("envelope").addEventListener("click", () => {
+  $("envelope").classList.add("open");
+  setTimeout(() => {
+    $("envelopeScene").hidden = true;
+    $("cardScene").hidden = false;
+    if (from) {
+      showReceiverCard();
+    } else {
+      $("nameInput").focus();
+    }
+  }, 1200);
+}, { once: true });
+
+// ---------- Buttons ----------
+$("showBtn").addEventListener("click", showSenderCard);
+$("nameInput").addEventListener("keydown", e => { if (e.key === "Enter") showSenderCard(); });
+$("whatsappBtn").addEventListener("click", sendOnWhatsApp);
+$("copyBtn").addEventListener("click", copyLink);
+$("ownBtn").addEventListener("click", () => {
+  location.href = location.href.split("?")[0];
+});
