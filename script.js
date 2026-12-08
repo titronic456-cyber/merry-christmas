@@ -1,4 +1,3 @@
-// ---------- The poetic message ----------
 const poemLines = [
   "Tonight the stars lean close to Earth, and softly sing of hope and worth; the world is wrapped in silver light, and peace comes down this holy night.",
   "May warmth fill every room you're in, may laughter bloom and joy begin; may those you love be gathered near, and every heart hold only cheer.",
@@ -17,7 +16,6 @@ const from = clean(params.get("from"));
 const to = clean(params.get("to"));
 let myName = "";
 
-// ---------- Falling snow ----------
 (function makeSnow() {
   const snow = $("snow");
   for (let i = 0; i < 45; i++) {
@@ -44,7 +42,6 @@ function showPoem() {
   $("message").hidden = false;
 }
 
-// Someone opened a forwarded card
 function showReceiverCard() {
   $("heading").textContent = "Merry Christmas! 🎄";
   $("nameStep").hidden = true;
@@ -54,7 +51,6 @@ function showReceiverCard() {
   $("replyBox").hidden = false;
 }
 
-// The person making the card typed their name
 function showSenderCard() {
   const name = clean($("nameInput").value);
   if (!name) {
@@ -88,7 +84,7 @@ function sendOnWhatsApp() {
 
   const win = window.open(url, "_blank");
   if (!win) {
-    window.location.href = url; // pop-up was blocked, so open in this tab
+    window.location.href = url;
   }
 }
 
@@ -102,7 +98,6 @@ async function copyLink() {
   }
 }
 
-// ---------- Open the envelope ----------
 if (from) {
   $("hintTop").textContent = from + " has sent you a little something…";
 }
@@ -120,7 +115,7 @@ $("envelope").addEventListener("click", () => {
   }, 1200);
 }, { once: true });
 
-// ---------- Buttons ----------
+
 $("showBtn").addEventListener("click", showSenderCard);
 $("nameInput").addEventListener("keydown", e => { if (e.key === "Enter") showSenderCard(); });
 $("whatsappBtn").addEventListener("click", sendOnWhatsApp);
